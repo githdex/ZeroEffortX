@@ -53,7 +53,7 @@ from plotly.subplots import make_subplots
 BASE = Path(__file__).resolve().parent
 
 # Trained Isolation Forest model ki location define karna.
-MODEL_PATH = BASE / "train" / "flight_anomaly_model.pkl"
+MODEL_PATH = BASE / "train" / "flight_isolation_forest.pkl"
 
 # Demo CSV files jis folder mein rakhi hain uska path.
 DEMO_DIR = BASE / "train"

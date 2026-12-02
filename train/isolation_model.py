@@ -66,7 +66,7 @@ from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 
 
-model=Pipeline([("imputer",SimpleImputer(strategy="median")),("detector",IsolationForest(n_estimators=200,contamination=0.01,random_state=42,n_jobs=-1))])      # yaha pipeline banaya hu
+model=Pipeline([("imputer",SimpleImputer(strategy="median")),("detector",IsolationForest(n_estimators=200,contamination=0.06,random_state=42,n_jobs=-1))])      # yaha pipeline banaya hu
 print(model)
 
 
@@ -80,7 +80,7 @@ raw_pred=model.predict(X_test)                                                  
 Y_pred=(raw_pred==-1).astype(int)                                                          #yaha hum -1 ko 1 aur 1 ko 0 kar denge jo hamare data se match ho jayega 
 print("\nraw prediction:",raw_pred[:10])                                                   #first 10 predicted value print kar raha hu, pred value me se 
 print("\ny prediction:",Y_pred[:10])                                                       #first 10 predicted value print kar raha hu ,real test data ka
-print("\nrow flaged as anomaly",Y_test.sum())                                              #sum nikal raha hu ki kitne to anomaly hai kyuki jitna anomaly hoga utne 1 honge
+print("\nrow flaged as anomaly",Y_pred.sum())                                              #sum nikal raha hu ki kitne to anomaly hai kyuki jitna anomaly hoga utne 1 honge
 print("\nactual anomaly rows",Y_test.sum())                                                #total actual anomaly nikal raha hu compair karne ke liye 
 
 # =====================================================================================================================================================================================================================================================================================================================================================================================
@@ -94,7 +94,7 @@ print("Classification Report:")
 print(classification_report(Y_test,Y_pred,zero_division=0))                                 #zeor_division ka matlab to muje bhi nahi pata search karke dekh lo
 
 import joblib
-joblib.dump(model,os.path.join('HERE',"flight_isolation_forest.pkl"))                       #ye model ko pickel kar dega bar ke kahi use kar sakte hai  os ka use hai path batana ki model kaha save hai
+joblib.dump(model,os.path.join(HERE,"flight_isolation_forest.pkl"))                       #ye model ko pickel kar dega bar ke kahi use kar sakte hai  os ka use hai path batana ki model kaha save hai
 print("model saved successfully!")                  
 
 # =====================================================================================================================================================================================================================================================================================================================================================================================
